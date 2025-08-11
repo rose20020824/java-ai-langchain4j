@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: java-ai-langchain4j
+  datasource:
+    url: jdbc:mysql://localhost:3306/local?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC
+    username: root
+    password: root
+    # 连接池配置（HikariCP，Spring Boot 默认）
+    hikari:
+      maximum-pool-size: 10  # 最大连接数
+      minimum-idle: 5        # 最小空闲连接
+      idle-timeout: 300000   # 空闲连接超时时间（5分钟，单位毫秒）
+      connection-timeout: 20000  # 连接超时时间（20秒，单位毫秒）
+  data:
+    mongodb:
+      uri: "mongodb://localhost:27017/chat_memory_db"
+server:
+  port: 9501
+
+# langchain4j 测试模型配置
+langchain4j:
+  #原始langchain4j配置
+  open-ai:
+    chat-model:
+      api-key: demo  # OpenAI API 密钥（演示用）
+      model-name: gpt-4o-mini # 使用的模型名称
+      base-url: http://langchain4j.dev/demo/openai/v1  # 的演示环境URL
+      log-requests: true  # 启用请求日志
+      log-responses: true  # 启用响应日志
+  #阿里百炼平台配置
+  community:
+    dashscope:
+      chat-model:
+        api-key: sk-88  # 必须提供，从阿里云控制台获取
+        model-name: qwen-max  # 或其他通义千问模型（如 qwen-turbo、qwen-max）
+
+
+# 日志配置
+logging:
+  level:
+    root: debug  # 根日志级别设为 debug
